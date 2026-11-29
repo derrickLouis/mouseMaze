@@ -45,7 +45,7 @@ npm start
 
 ## Technical Details
 
-- React 18
+- React 19
 - Tailwind CSS for styling
 - Lucide React for icons
 - Real-time pathfinding visualization with algorithm-specific highlighting, including bidirectional forward/backward coloring
