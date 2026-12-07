@@ -4,7 +4,11 @@ const WinnerOverlay = ({ winner, resetGame, randomizeMaze }) => {
   if (!winner) return null;
   return (
     <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/60 rounded-xl">
-      <div className="bg-white/90 px-6 py-4 rounded-lg shadow-xl text-center">
+      <div
+        className="bg-white/90 px-6 py-4 rounded-lg shadow-xl text-center"
+        role="alert"
+        aria-live="assertive"
+      >
         <div className="text-2xl font-bold text-gray-900 mb-2">{winner.toUpperCase()} MOUSE WINS!</div>
         <div className="flex gap-3 justify-center">
           <button
@@ -26,5 +30,3 @@ const WinnerOverlay = ({ winner, resetGame, randomizeMaze }) => {
 };
 
 export default WinnerOverlay;
-
-
