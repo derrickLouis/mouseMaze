@@ -57,6 +57,14 @@ describe('FullscreenView', () => {
     expect(screen.getByRole('button', { name: 'Auto Play' })).toBeInTheDocument();
   });
 
+  it('reports autoplay state through aria-pressed on the play button', () => {
+    renderView({ isPlaying: false });
+    expect(screen.getByRole('button', { name: 'Auto Play' })).toHaveAttribute('aria-pressed', 'false');
+
+    renderView({ isPlaying: true });
+    expect(screen.getByRole('button', { name: 'Pause' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('calls onExit when the exit button is clicked', async () => {
     const onExit = jest.fn();
     renderView({ onExit });
